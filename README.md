@@ -9,7 +9,7 @@
 **Plateforme hybride de prosodie arabe (*'Ilm al-'Arūḍ*), d'identification des mètres poétiques d'Al-Khalīl et de vocalisation neuro-symbolique.**
 
 Application web monolithique **Spring Boot 2.1.6 (Java 8 / compatible JDK 11 LTS)** et **Angular 8 (TypeScript / Webpack)** combinant :
-1. **Le référentiel métrique et prosodique d'Al-Khalīl (*Metarab*)** : identification automatique des **16 mers poétiques arabes (*Buḥūr* `B1..B16`)**, de leurs **93 déclinaisons** (*Tāmm, Wāfī, Majzū', Mashṭūr, Manhūk*) et des **47 pieds métriques (*Tafā'īl* `T1..T8`)** munis de leurs **28 transformations (*Ziḥāfāt & 'Ilal*)**.
+1. **Le référentiel métrique et prosodique d'Al-Khalīl (*Metarab*)** : identification automatique des **16 metres poétiques arabes (*Buḥūr* `B1..B16`)**, de leurs **93 déclinaisons** (*Tāmm, Wāfī, Majzū', Mashṭūr, Manhūk*) et des **47 pieds métriques (*Tafā'īl* `T1..T8`)** munis de leurs **28 transformations (*Ziḥāfāt & 'Ilal*)**.
 2. **Le moteur neuro-symbolique *FiboTri-Tachkil*** : encodage modal tripolaire sur $\mathcal{V} = \{0, 1, 2, 3, \varphi\}$, projection binaire surjective $\pi : Y_{\text{tri}} \twoheadrightarrow Y_{\text{bin}}$, transducteur *Sandhi* (14 lettres solaires et 14 lettres lunaires) et validation phonotactique stricte par l'**Automate de Fibonacci** (interdiction du *iltiqā' al-sākinayn* `00`, bornée à $N_{\max} = 200$ lettres arabes).
 
 ---
@@ -68,11 +68,11 @@ Lorsqu'un vers poétique (*Bayt* = *Ṣadr* + *'Ajuz*) est soumis :
 
 ---
 
-## 2. Les 16 Mers Poétiques (*Buḥūr*) et les 8 Pieds Fondamentaux (*Uṣūl*)
+## 2. Les 16 Metres Poétiques (*Buḥūr*) et les 8 Pieds Fondamentaux (*Uṣūl*)
 
-### Les 16 Mers Poétiques (*Buḥūr* `B1..B16`)
+### Les 16 Metres Poétiques (*Buḥūr* `B1..B16`)
 
-| Code | Mer Poétique (*Baḥr*) | Nom Arabe | *Tafā'īl* de Référence | Signature de Référence |
+| Code | Metre Poétique (*Baḥr*) | Nom Arabe | *Tafā'īl* de Référence | Signature de Référence |
 |:---:|:---|:---|:---|:---:|
 | `B1` | At-Tawīl (Le Long) | بحر الطويل | فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ مَفَاعِيلُنْ | `0101011 / 0101011` |
 | `B2` | Al-Madīd (L'Étendu) | بحر المديد | فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُنْ | `01101 / 01101` |

@@ -1,0 +1,90 @@
+/* ==========================================================================
+Main page & Arabic Poetry Chatbot styles
+========================================================================== */
+
+.hipster {
+  display: inline-block;
+  width: 347px;
+  height: 497px;
+  background: url('../../content/images/cheir.jpg') no-repeat center top;
+  background-size: contain;
+}
+
+@media only screen and (-webkit-min-device-pixel-ratio: 2),
+  only screen and (-moz-min-device-pixel-ratio: 2),
+  only screen and (-o-min-device-pixel-ratio: 2/1),
+  only screen and (min-resolution: 192dpi),
+  only screen and (min-resolution: 2dppx) {
+  .hipster {
+    background: url('../../content/images/cheir.jpg') no-repeat center top;
+    background-size: contain;
+  }
+}
+
+.chatbot-card {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #d1d9e6;
+}
+
+.chatbot-header {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+  color: #ffffff;
+  padding: 14px 20px;
+}
+
+.chatbot-avatar {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.chatbot-messages-container {
+  max-height: 460px;
+  min-height: 280px;
+  overflow-y: auto;
+  background-color: #f8f9fa;
+  padding: 18px;
+}
+
+.chatbot-bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.chatbot-bubble-user {
+  background-color: #1b4332;
+  color: #ffffff;
+  border-bottom-right-radius: 2px;
+}
+
+.chatbot-bubble-bot {
+  background-color: #ffffff;
+  color: #212529;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 2px;
+}
+
+.chatbot-text {
+  white-space: pre-line;
+  line-height: 1.55;
+  font-size: 0.96rem;
+}
+
+.arabic-verse {
+  font-size: 1.15rem;
+  color: #1b4332;
+}
+
+.chatbot-chip {
+  border-radius: 20px;
+  font-size: 0.82rem;
+}
+
+.chatbot-followup-btn {
+  font-size: 0.78rem;
+  border-radius: 14px;
+  padding: 2px 10px;
+}

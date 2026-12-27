@@ -1,0 +1,189 @@
+<div class="row">
+    <div class="col-md-12">
+        <strong class="lead" jhiTranslate="home.title">Welcome, Java Hipster!</strong>
+        <p jhiTranslate="home.subtitle">This is your homepage</p>
+
+        <div [ngSwitch]="isAuthenticated()">
+            <div class="alert alert-success" *ngSwitchCase="true">
+                <span id="home-logged-message" *ngIf="account" jhiTranslate="home.logged.message"
+                    [translateValues]="{username: account.login}"> You are logged in as user "{{account.login}}". </span>
+            </div>
+
+            <div class="alert alert-warning" *ngSwitchCase="false">
+                <span jhiTranslate="global.messages.info.authenticated.prefix">If you want to </span>
+                <a class="alert-link" (click)="login()" jhiTranslate="global.messages.info.authenticated.link">sign in</a><span jhiTranslate="global.messages.info.authenticated.suffix">, you can try the default accounts:<br/>- Administrator (login="admin" and password="admin") <br/>- User (login="user" and password="user").</span>
+            </div>
+            <div class="alert alert-warning" *ngSwitchCase="false">
+                <span jhiTranslate="global.messages.info.register.noaccount">You don't have an account yet?</span>&nbsp;
+                <a class="alert-link" routerLink="register" jhiTranslate="global.messages.info.register.link">Register a new account</a>
+            </div>
+
+            <jhi-search-bahr-bait></jhi-search-bahr-bait>
+
+            <!-- ================================================================== -->
+            <!-- CHATBOT CONVERSATIONNEL SUR LA POÉSIE ARABE (AL-KHALĪL AI)          -->
+            <!-- ================================================================== -->
+            <div class="container-fluid mt-4 mb-5" id="metarabia-poetry-chatbot">
+                <div class="card chatbot-card shadow-sm">
+                    <div class="card-header chatbot-header d-flex justify-content-between align-items-center flex-wrap">
+                        <div class="d-flex align-items-center">
+                            <span class="chatbot-avatar mr-3">🕌</span>
+                            <div class="text-left">
+                                <h5 class="mb-0 text-white font-weight-bold">
+                                    Al-Khalīl AI — Chatbot Conversationnel de Poésie Arabe
+                                    <span class="badge badge-light ml-2 text-dark">عِلْمُ العَرُوض × FiboTri</span>
+                                </h5>
+                                <small class="text-light">
+                                    Scansion prosodique en direct • 16 البحور الشعرية • 8 التفاعيل • Automate de Fibonacci &amp; Logique Tripolaire
+                                </small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-light mt-2 mt-md-0" (click)="clearChat()" id="chatbot-reset-btn">
+                            🔄 Réinitialiser la conversation
+                        </button>
+                    </div>
+
+                    <!-- Barre de suggestions rapides -->
+                    <div class="chatbot-quick-bar px-3 py-2 border-bottom bg-light">
+                        <small class="text-muted d-block mb-1 font-weight-bold">
+                            💡 Questions &amp; analyses rapides (cliquez pour tester) :
+                        </small>
+                        <div class="d-flex flex-wrap">
+                            <button
+                                *ngFor="let item of quickSuggestions"
+                                type="button"
+                                class="btn btn-sm btn-outline-primary mr-2 mb-1 chatbot-chip"
+                                [disabled]="isBotTyping"
+                                (click)="sendMessage(item.prompt)">
+                                {{ item.label }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Flux des messages -->
+                    <div class="card-body chatbot-messages-container" id="chatbot-messages">
+                        <div *ngFor="let msg of chatMessages" class="mb-3 d-flex"
+                             [ngClass]="{'justify-content-end': msg.sender === 'user', 'justify-content-start': msg.sender === 'bot'}">
+
+                            <div class="chatbot-bubble"
+                                 [ngClass]="{'chatbot-bubble-user': msg.sender === 'user', 'chatbot-bubble-bot': msg.sender === 'bot'}">
+
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <strong class="small">
+                                        {{ msg.sender === 'user' ? '👤 Vous' : '🤖 Al-Khalīl AI (المساعد العروضي)' }}
+                                    </strong>
+                                    <span class="badge badge-secondary ml-2">{{ msg.timestamp }}</span>
+                                </div>
+
+                                <div class="chatbot-text" dir="auto">{{ msg.text }}</div>
+
+                                <!-- Carte interactive de Scansion Prosodique (si analyse d'un vers) -->
+                                <div *ngIf="msg.analysis" class="chatbot-analysis-box mt-3 p-3 rounded border bg-white text-dark">
+                                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                                        <strong>📊 Carte de Scansion Neuro-Symbolique FiboTri</strong>
+                                        <span class="badge"
+                                              [ngClass]="msg.analysis.fibonacciValid ? 'badge-success' : 'badge-warning'">
+                                            {{ msg.analysis.fibonacciValid ? '✅ Automate Fibonacci Valide (Sans 00)' : '⚠️ Motif 00 Détecté' }}
+                                        </span>
+                                    </div>
+
+                                    <div class="row text-left">
+                                        <div class="col-md-6 mb-2">
+                                            <div class="small text-muted font-weight-bold">Ṣadr (الصدر — 1er Hémistiche)</div>
+                                            <div class="arabic-verse font-weight-bold" dir="rtl">{{ msg.analysis.sadrText }}</div>
+                                            <div class="small mt-1">
+                                                Signature RTL : <code>{{ msg.analysis.sadrRhythmRtl }}</code>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-2" *ngIf="msg.analysis.ajuzText">
+                                            <div class="small text-muted font-weight-bold">'Ajuz (العجز — 2e Hémistiche)</div>
+                                            <div class="arabic-verse font-weight-bold" dir="rtl">{{ msg.analysis.ajuzText }}</div>
+                                            <div class="small mt-1">
+                                                Signature RTL : <code>{{ msg.analysis.ajuzRhythmRtl }}</code>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="msg.analysis.matchedBahrDetails?.length > 0" class="mt-2 pt-2 border-top">
+                                        <span class="font-weight-bold text-success">🎯 Mer(s) Poétique(s) Identifiée(s) : </span>
+                                        <span *ngFor="let b of msg.analysis.matchedBahrDetails" class="badge badge-primary mr-2 p-2">
+                                            {{ b.code }} — {{ b.nameAr }} ({{ b.nameFr }})
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Carte interactive de Détail d'un Bahr -->
+                                <div *ngIf="msg.bahrDetail" class="chatbot-bahr-box mt-3 p-3 rounded border bg-white text-dark">
+                                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                                        <strong>🌊 {{ msg.bahrDetail.code }} — {{ msg.bahrDetail.nameAr }} ({{ msg.bahrDetail.nameFr }})</strong>
+                                        <span class="badge badge-info">Signature : {{ msg.bahrDetail.signatureRef }}</span>
+                                    </div>
+                                    <div class="mb-1 text-right" dir="rtl">
+                                        <span class="text-muted small">التفاعيل : </span>
+                                        <strong class="text-primary">{{ msg.bahrDetail.tafailAr }}</strong>
+                                    </div>
+                                    <div class="mb-2 text-right" dir="rtl">
+                                        <span class="text-muted small">مفتاح البحر : </span>
+                                        <em>{{ msg.bahrDetail.miftahAr }}</em>
+                                    </div>
+                                    <div class="p-2 bg-light rounded text-right" dir="rtl">
+                                        <div class="font-weight-bold">{{ msg.bahrDetail.exampleSadr }} &nbsp;•&nbsp; {{ msg.bahrDetail.exampleAjuz }}</div>
+                                        <small class="text-muted">— {{ msg.bahrDetail.poet }}</small>
+                                    </div>
+                                    <div class="mt-2 text-right">
+                                        <button type="button" class="btn btn-sm btn-success"
+                                                (click)="sendMessage(msg.bahrDetail.exampleSadr + ' / ' + msg.bahrDetail.exampleAjuz)">
+                                            🔬 Scander ce vers en direct avec FiboTri
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Suggestions de suivi sous la réponse du bot -->
+                                <div *ngIf="msg.suggestions && msg.suggestions.length > 0" class="mt-2 pt-2 border-top">
+                                    <small class="d-block text-muted mb-1">Continuer l'exploration :</small>
+                                    <button *ngFor="let sug of msg.suggestions"
+                                            type="button"
+                                            class="btn btn-xs btn-outline-secondary mr-1 mb-1 chatbot-followup-btn"
+                                            [disabled]="isBotTyping"
+                                            (click)="sendMessage(sug)">
+                                        💬 {{ sug }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="isBotTyping" class="text-left text-muted font-italic my-2">
+                            🤖 Al-Khalīl AI analyse la métrique et consulte le référentiel prosodique...
+                        </div>
+                    </div>
+
+                    <!-- Zone de saisie -->
+                    <div class="card-footer bg-white">
+                        <div class="input-group">
+                            <input
+                                type="text"
+                                id="chatbot-input"
+                                name="userMessage"
+                                class="form-control"
+                                dir="auto"
+                                [(ngModel)]="userMessage"
+                                (keyup.enter)="sendMessage()"
+                                placeholder="Posez une question sur les 16 بحور, les التفاعيل, Fibonacci, ou collez un vers vocalisé (الصدر / العجز)..."
+                            />
+                            <div class="input-group-append">
+                                <button
+                                    type="button"
+                                    id="chatbot-send-btn"
+                                    class="btn btn-primary font-weight-bold px-4"
+                                    [disabled]="!userMessage.trim() || isBotTyping"
+                                    (click)="sendMessage()">
+                                    Envoyer ➢
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+{
+  "home": {
+    "title": "أهلا وسهلا بك في مطـراب ! علم العروض و بحور الشعـر العربـي",
+    "subtitle": "هذه صفحتك الرئيسية لدراسة علم العروض و بحور الشعر العربي",
+    "logged": {
+      "message": "قمت بتسجيل الدخول كمستخدم \"{{username}}\"."
+    },
+    "question": "إذا كان لديك أي سؤال حول Metarab:",
+    "link": {
+      "homepage": "Metarab homepage",
+      "stackoverflow": "Metarab on Stack Overflow",
+      "bugtracker": "Metarab bug tracker",
+      "chat": "Metarab public chat room",
+      "follow": "follow @metarabe  on Facebook"
+    },
+    "like": "إذا كنت تحب Metarab، لا تنسى أن تعطي لنا نجم على",
+    "github": "metarab.git"
+  }
+}

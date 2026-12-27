@@ -1,0 +1,6 @@
+<div class="users p-2">
+    <div class="user d-flex align-items-center" *ngFor="let user of users; trackBy: trackByUserId" [ngClass]="user.isOnline ? 'online' : 'offline'">
+        <span class="status-dot mr-2" [ngClass]="user.isOnline ? 'dot-online' : 'dot-offline'"></span>
+        <span class="text-truncate">{{ getDisplayName(user) }}</span>
+    </div>
+</div>

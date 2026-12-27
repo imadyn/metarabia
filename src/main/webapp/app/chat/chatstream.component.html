@@ -1,0 +1,36 @@
+<div class="chat-stream p-3" #messageList>
+    <div *ngIf="publishedMessage.length === 0" class="text-muted text-center my-auto">
+        Aucun message pour le moment. Commencez la discussion !
+    </div>
+    <div
+        class="chat-message mb-2"
+        *ngFor="let m of publishedMessage; trackBy: trackElement"
+        [ngClass]="{ 'own-message': isOwnMessage(m) }"
+    >
+        <div class="chat-username">{{ m.fromUserName }}</div>
+        <div class="chat-body">{{ m.message }}</div>
+    </div>
+</div>
+
+<div class="message-form border-top p-2">
+    <div class="typing-indicator text-muted small mb-1">
+        <span *ngIf="showTypingIndicator">{{ typingUser }} is typing...</span>
+    </div>
+    <form class="input-group" (ngSubmit)="sendMessage()">
+        <input
+            class="form-control"
+            placeholder="Message..."
+            autocomplete="off"
+            type="text"
+            name="message"
+            [(ngModel)]="message"
+            (input)="onMessageInput()"
+            [disabled]="!isConnected"
+        />
+        <div class="input-group-append">
+            <button class="btn btn-primary" type="submit" [disabled]="!isConnected || !message.trim()">
+                Envoyer
+            </button>
+        </div>
+    </form>
+</div>

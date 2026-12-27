@@ -1,0 +1,43 @@
+{
+  "metarabApp": {
+    "Transform": {
+      "null": "",
+      "IDENTITE": "IDENTITE",
+      "KHABN": "KHABN",
+      "WAKS": "WAKS",
+      "IDMAR": "IDMAR",
+      "TAY": "TAY",
+      "KABD": "KABD",
+      "AKLE": "AKLE",
+      "ASBE": "ASBE",
+      "KAF": "KAF",
+      "KHABL": "KHABL",
+      "KHAZL": "KHAZL",
+      "CHAKL": "CHAKL",
+      "NAKS": "NAKS",
+      "TATHBIL": "TATHBIL",
+      "TARFIL": "TARFIL",
+      "TASBIGH": "TASBIGH",
+      "HATHF": "HATHF",
+      "KATF": "KATF",
+      "KATAE": "KATAE",
+      "BATR": "BATR",
+      "KASR": "KASR",
+      "HATHATH": "HATHATH",
+      "SALAM": "SALAM",
+      "WAKF": "WAKF",
+      "KACHF": "KACHF",
+      "KHARM": "KHARM",
+      "TACHEIT": "TACHEIT",
+      "KABL": "KABL",
+      "1": "فعولن",
+      "2": "فاعلن",
+      "3": "مفاعيلن",
+      "4": "فاعلاتن",
+      "5": "مستفعلن",
+      "6": "مفعولات",
+      "7": "مفاعلتن",
+      "8": "متفاعلن"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd">
+
+    <!-- Création portable des tables bahr_combine et bahr_combine_bis (H2 / MySQL) -->
+    <changeSet id="20261113000000-0-bahr-combine-tables" author="metarab-fibotri">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="bahr_combine"/></not>
+        </preConditions>
+        <createTable tableName="bahr_combine">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints primaryKey="true" primaryKeyName="bahr_combinePK"/>
+            </column>
+            <column name="code_bahr" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taille" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="valeur_rhythm" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20261113000000-0b-bahr-combine-bis-tables" author="metarab-fibotri">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="bahr_combine_bis"/></not>
+        </preConditions>
+        <createTable tableName="bahr_combine_bis">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints primaryKey="true" primaryKeyName="bahr_combine_bisPK"/>
+            </column>
+            <column name="code_bahr" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taille" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="valeur_rhythm" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!--
+        Migration Liquibase Hybride Metarab × FiboTri-Tachkil (MySQL 8.0 / 5.7 / MariaDB)
+        Ajoute les tables neuro-symboliques FiboTri (`datasets`, `training_samples`,
+        `training_runs`, `epoch_metrics`, `bayt_scansion_logs`) au schéma MySQL `metarab`.
+    -->
+    <changeSet id="20261113000000-1-fibotri-mysql-hybrid" author="metarab-fibotri">
+        <validCheckSum>ANY</validCheckSum>
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="bayt_scansion_logs"/></not>
+        </preConditions>
+        <sqlFile
+            dbms="mysql, mariadb"
+            encoding="utf8"
+            path="config/liquibase/sql/metarab_fibotri_hybrid_mysql.sql"
+            relativeToChangelogFile="false"
+            splitStatements="true"
+            stripComments="true"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,40 @@
+.chat-stream {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.chat-message {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: #f1f3f5;
+  align-self: flex-start;
+  word-break: break-word;
+}
+
+.chat-message.own-message {
+  background-color: #e7f1ff;
+  align-self: flex-end;
+}
+
+.chat-username {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 2px;
+}
+
+.chat-body {
+  white-space: pre-wrap;
+}
+
+.message-form {
+  background-color: #fafafa;
+}
+
+.typing-indicator {
+  min-height: 18px;
+}

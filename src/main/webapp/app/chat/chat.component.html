@@ -1,0 +1,13 @@
+<div class="chat-header d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+    <h5 class="mb-0" jhiTranslate="global.menu.chat">Chat</h5>
+    <div class="d-flex align-items-center">
+        <span class="mr-2 font-weight-bold">{{ currentAccount?.login }}</span>
+        <span class="badge" [ngClass]="isConnected ? 'badge-success' : 'badge-warning'">
+            {{ isConnected ? 'Connecté' : 'Connexion...' }}
+        </span>
+    </div>
+</div>
+<div class="row no-gutters chat-container">
+    <jhi-users class="col-md-3 users-panel border-right"></jhi-users>
+    <jhi-chat-stream class="col-md-9 stream-panel"></jhi-chat-stream>
+</div>

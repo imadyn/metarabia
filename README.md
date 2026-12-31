@@ -64,7 +64,7 @@ Cette plateforme s'appuie sur deux cadres théoriques complémentaires :
 Lorsqu'un vers poétique (*Bayt* = *Ṣadr* + *'Ajuz*) est soumis :
 1. Le moteur **FiboTri-Tachkil** (`FiboTriEngineService`) applique les règles phonétiques prosodiques (*Kitāba 'Arūḍiyya* : dédoublement de la *Shadda*, *Tanwīn* → *Nūn sākina*, assimilation solaire *Al-Ta'rīf* sur les 14 lettres solaires, *Iẓhār Qamarī* sur les 14 lettres lunaires, saturation *Ishbā'* (إشباع) de fin d'hémistiche) et produit les vecteurs tripolaires et la signature binaire RTL (`valeurRhythmRtl`).
 2. L'**Automate de Fibonacci** vérifie l'absence du motif interdit `00` ainsi que le respect de la contrainte finale.
-3. Le service **Metarab** (`BahrCombineService`) interroge les tables MySQL (`bahr_combine_bis` : 7 521 signatures d'hémistiches ; `bahr_combine` : 590 410 signatures de vers complets) pour identifier la mer poétique (*Baḥr* `B1..B16`).
+3. Le service **Metarab** (`BahrCombineService`) interroge les tables MySQL (`bahr_combine_bis` : 7 521 signatures d'hémistiches ; `bahr_combine` : 590 410 signatures de vers complets) pour identifier le metre poétique (*Baḥr* `B1..B16`).
 
 ---
 
